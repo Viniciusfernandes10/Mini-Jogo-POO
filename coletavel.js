@@ -1,6 +1,4 @@
-// ============================================================
-// CLASSE Coletavel: vida extra + escudo temporário (poder especial)
-// ============================================================
+// CLASSE Coletavel: vida extra + escudo temporário
 class Coletavel {
   // [REQUISITO: atributo PRIVATE - classe 3 de 3]
   #cura;
@@ -38,14 +36,14 @@ class Coletavel {
   }
 
   show() {
-    let pulso = sin(millis() / 200) * 3;   // faz o círculo "respirar"
+    let pulso = sin(millis() / 200) * 3;  
     push();
     noStroke();
     fill(60, 200, 90);
     circle(this.x, this.y, (this.raio + pulso) * 2);
     fill(255);
     rectMode(CENTER);
-    rect(this.x, this.y, 16, 5);           // cruz branca
+    rect(this.x, this.y, 16, 5);          
     rect(this.x, this.y, 5, 16);
     pop();
   }
