@@ -1,16 +1,13 @@
-// ============================================================
 // CLASSE Bala
-// ============================================================
 class Bala {
   // [REQUISITO: atributo PRIVATE - classe 2 de 3]
-  // O "#" na frente faz o atributo ser privado: só código DENTRO
   // da classe Bala consegue mexer direto nele.
   #dano;
 
   constructor(x, y, angulo, cor, velocidade = 6, dano = 1) {
     this.x = x;
     this.y = y;
-    this.angulo = angulo;       // direção em que a bala vai (em radianos)
+    this.angulo = angulo;       // direção em que a bala vai em radianos
     this.cor = cor;
     this.velocidade = velocidade;
     this.raio = 4;
@@ -27,7 +24,7 @@ class Bala {
     this.#dano = valor < 0 ? 0 : valor;
   }
 
-  // PULO DO GATO: cos(angulo) dá o quanto andar em X e
+  // cos(angulo) dá o quanto andar em X e
   // sin(angulo) dá o quanto andar em Y, na direção do ângulo.
   automove() {
     this.x = this.x + cos(this.angulo) * this.velocidade;
