@@ -1,7 +1,5 @@
-// ============================================================
 // CÓDIGO PRINCIPAL - Batalha de Tanques
 // Estados do jogo: "abertura", "transicao", "jogando", "gameover", "vitoria"
-// ============================================================
 
 const TOTAL_FASES = 3;
 
@@ -11,7 +9,7 @@ let jogador;
 let inimigos = [];
 let balasJogador = [];
 let balasInimigos = [];     // separado do vetor do jogador (como no ebook)
-let coletavel = null;       // null = não tem nenhum na tela agora
+let coletavel = null;       
 let proximoColetavel = 0;
 let fimTransicao = 0;
 let demoVermelho, demoAzul; // tanques decorativos da tela de abertura
@@ -39,10 +37,8 @@ function draw() {
   }
 }
 
-// ------------------------------------------------------------
 // ENTRADA DO TECLADO
 // keyPressed só dispara UMA vez por aperto (bom para o tiro)
-// ------------------------------------------------------------
 function keyPressed() {
   if (keyCode === ENTER) {
     if (estado === "abertura" || estado === "gameover" || estado === "vitoria") {
@@ -57,13 +53,11 @@ function keyPressed() {
         balasJogador.push(t);
       }
     }
-    return false;                             // evita a página rolar com o espaço
+    return false;                            
   }
 }
 
-// ------------------------------------------------------------
 // FLUXO DO JOGO
-// ------------------------------------------------------------
 function novoJogo() {
   jogador = new TanqueJogador(width / 2, height - 60);
   fase = 1;
@@ -76,7 +70,7 @@ function prepararFase() {
   coletavel = null;
   jogador.x = width / 2;
   jogador.y = height - 60;
-  jogador.vida = max(jogador.vida, 2);  // começa cada fase com pelo menos 2 de vida
+  jogador.vida = max(jogador.vida, 3);  // começa cada fase com pelo menos 3 de vida
 
   if (fase === 1) {                      // 1 vs 1
     inimigos = [new TanqueInimigo(width / 2, 80)];
@@ -121,7 +115,6 @@ function jogar() {
 }
 
 function moverBalas(lista) {
-  // PULO DO GATO: percorrer de TRÁS PARA FRENTE ao usar splice.
   // Assim, remover um item não "pula" o item seguinte.
   for (let i = lista.length - 1; i >= 0; i--) {
     lista[i].automove();
@@ -142,7 +135,7 @@ function verificarColisoes() {
           inimigos.splice(j, 1);
           jogador.pontos = jogador.pontos + 100;
         }
-        break;                           // essa bala já sumiu, vai para a próxima
+        break;                           
       }
     }
   }
@@ -155,7 +148,7 @@ function verificarColisoes() {
     }
   }
 
-  // 3) Jogador batendo no tanque inimigo  [COLISÃO JOGADOR x INIMIGO]
+  // 3) Jogador batendo no tanque inimigo 
   for (let inimigo of inimigos) {
     if (Tanque.colidem(jogador, inimigo)) {
       jogador.levarDano(1);              // [PENALIZAÇÃO]
@@ -192,9 +185,7 @@ function verificarFimDeFase() {
   }
 }
 
-// ------------------------------------------------------------
 // DESENHO
-// ------------------------------------------------------------
 function desenharChao() {
   stroke(0, 0, 0, 25);
   strokeWeight(1);
@@ -259,9 +250,7 @@ function escurecerTela() {
   pop();
 }
 
-// ------------------------------------------------------------
 // TELAS
-// ------------------------------------------------------------
 function telaAbertura() {
   // tanques decorativos girando
   demoVermelho.angulo = demoVermelho.angulo + 0.03;
