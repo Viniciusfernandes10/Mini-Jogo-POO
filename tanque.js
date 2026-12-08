@@ -1,8 +1,6 @@
-// ============================================================
 // CLASSE PAI: Tanque
 // Tudo que é comum a todos os tanques fica aqui.
 // As classes filhas (TanqueJogador, TanqueInimigo...) herdam isso.
-// ============================================================
 class Tanque {
   // [REQUISITO: atributo PRIVATE - classe 1 de 3]
   #vida;
@@ -33,13 +31,11 @@ class Tanque {
   // [REQUISITO: método ESTÁTICO - 2 de 3]
   // Testa colisão entre DOIS objetos que tenham x, y e raio
   // (tanque x bala, tanque x tanque, tanque x coletável...).
-  // Colisão de círculos: se a distância entre os centros for menor
-  // que a soma dos raios, eles estão se tocando.
   static colidem(a, b) {
     return dist(a.x, a.y, b.x, b.y) < a.raio + b.raio;
   }
 
-  // Cria a(s) bala(s) saindo da ponta do canhão.
+  // Cria as balas saindo da ponta do canhão.
   // "desvio" serve para errar a mira de leve (ou abrir o leque do chefe).
   // Devolve uma LISTA de balas para o sketch guardar nos vetores.
   atirar(desvio = 0) {
@@ -68,7 +64,7 @@ class Tanque {
     fill(0, 0, 0, 70);           // torre (círculo mais escuro)
     circle(0, 0, 16);
 
-    fill(this.cor);              // canhão apontando para a direita (angulo 0)
+    fill(this.cor);              // canhão apontando para a direita
     rect(15, 0, 32, 6);
     pop();
   }
