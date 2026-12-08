@@ -1,6 +1,4 @@
-// ============================================================
 // CLASSE FILHA 1: TanqueJogador (herda de Tanque)
-// ============================================================
 class TanqueJogador extends Tanque {
   constructor(x, y) {
     // [REQUISITO: super() - 1 de 3]
@@ -10,7 +8,7 @@ class TanqueJogador extends Tanque {
     // [REQUISITO: NOVO ATRIBUTO da classe filha]
     this.pontos = 0;
 
-    this.recarga = 350;         // tempo mínimo entre tiros (milissegundos)
+    this.recarga = 350;         // tempo mínimo entre tiros 
     this.ultimoTiro = 0;
     this.protegidoAte = 0;      // até quando o escudo/invulnerabilidade dura
     this.corBala = "#ffd60a";
@@ -26,7 +24,7 @@ class TanqueJogador extends Tanque {
     if (keyIsDown(68) || keyIsDown(RIGHT_ARROW)) dx = dx + 1;  // D
 
     if (dx !== 0 || dy !== 0) {
-      // PULO DO GATO: atan2(dy, dx) transforma a direção apertada
+      // atan2(dy, dx) transforma a direção apertada
       // em um ângulo. O tanque aponta para lá e anda nessa direção.
       this.angulo = atan2(dy, dx);
       this.x = this.x + cos(this.angulo) * this.velocidade;
