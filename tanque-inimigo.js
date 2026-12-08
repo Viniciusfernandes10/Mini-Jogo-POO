@@ -1,6 +1,4 @@
-// ============================================================
 // CLASSE FILHA 2: TanqueInimigo (herda de Tanque)
-// ============================================================
 class TanqueInimigo extends Tanque {
   constructor(x, y, cor = "#1d4ed8", intervaloTiro = 2500, vida = 2) {
     // [REQUISITO: super() - 2 de 3]
@@ -17,9 +15,8 @@ class TanqueInimigo extends Tanque {
   }
 
   // Move aleatoriamente, mira no jogador e atira de vez em quando.
-  // Devolve a lista de balas criadas neste frame (pode ser vazia).
+  // Devolve a lista de balas criadas neste frame.
   atualizar(alvo) {
-    // O canhão sempre aponta para o jogador
     this.angulo = atan2(alvo.y - this.y, alvo.x - this.x);
 
     // De tempos em tempos escolhe uma nova direção para andar
@@ -38,7 +35,7 @@ class TanqueInimigo extends Tanque {
     // Hora de atirar?
     if (millis() - this.ultimoTiro > this.intervaloTiro) {
       this.ultimoTiro = millis();
-      return this.atirar(random(-0.2, 0.2));   // erra a mira um pouquinho
+      return this.atirar(random(-0.2, 0.2));  
     }
     return [];
   }
