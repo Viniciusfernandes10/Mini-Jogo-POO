@@ -70,7 +70,7 @@ function prepararFase() {
   coletavel = null;
   jogador.x = width / 2;
   jogador.y = height - 60;
-  jogador.vida = max(jogador.vida, 3);  // começa cada fase com pelo menos 3 de vida
+  jogador.vida = max(jogador.vida, 2);  // começa cada fase com pelo menos 2 de vida
 
   if (fase === 1) {                      // 1 vs 1
     inimigos = [new TanqueInimigo(width / 2, 80)];
